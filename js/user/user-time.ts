@@ -1,3 +1,5 @@
+import { Chart } from 'chart.js/auto';
+
 interface GameTime {
     _id: string,
     time: number
@@ -8,7 +10,7 @@ declare var gameTimes: GameTime[];
 declare var canDrillDeeper: boolean;
 
 var stackedBar = new Chart(document.getElementById("time-chart") as HTMLCanvasElement, {
-    type: 'horizontalBar',
+    type: 'bar',
     data: {
         labels: gameNames,
         datasets: [{
@@ -20,14 +22,15 @@ var stackedBar = new Chart(document.getElementById("time-chart") as HTMLCanvasEl
         }]
     },
     options: {
+        indexAxis: 'y',
         events: ['click'],
         onClick: (evt, elements) => {
-            if (!elements || !canDrillDeeper) return;
+            if (!elements.length || !canDrillDeeper) return;
             
             const active = elements[0];
             const urlComponents = window.location.href.split('?');
 
-            const label = stackedBar.data.labels[(active as any)._index] as string;
+            const label = stackedBar.data.labels![active.index] as string;
 
             let redirectUrl = `${urlComponents[0]}/${encodeURIComponent(label)}`;
 
@@ -38,11 +41,9 @@ var stackedBar = new Chart(document.getElementById("time-chart") as HTMLCanvasEl
             window.location.href = redirectUrl;
         },
         scales: {
-            xAxes: [{
-                ticks: {
-                    beginAtZero: true
-                }
-            }]
+            x: {
+                beginAtZero: true
+            }
         }
     }
 });

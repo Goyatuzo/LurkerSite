@@ -1,26 +1,27 @@
 import * as React from 'react';
-import { Chart } from 'chart.js';
+import { Chart, TimeUnit } from 'chart.js/auto';
+import 'chartjs-adapter-date-fns';
 import { IPlayedSpan } from '../../models/graphs';
 
-import parseISO from 'date-fns/parseISO';
-import isAfter from 'date-fns/isAfter';
+import { parseISO } from 'date-fns/parseISO';
+import { isAfter } from 'date-fns/isAfter';
 
 export interface TimeLineProps {
     entries?: IPlayedSpan;
     firstHour: Date;
-    unit: Chart.TimeUnit;
+    unit: TimeUnit;
     url?: string;
     yAxisLabel: string;
 }
 
 export interface TimeLineState {
-    timePoints: { t: Date, y: number }[];
+    timePoints: { x: number, y: number }[];
     graphDataParsed: boolean;
 }
 
 export class TimeLineComponent extends React.Component<TimeLineProps, TimeLineState> {
-    private chart: Chart<"line", any>;
-    private canvasRef: React.RefObject<HTMLCanvasElement>;
+    private chart?: Chart<"line", { x: number, y: number }[]>;
+    private canvasRef: React.RefObject<HTMLCanvasElement | null>;
 
     constructor(props: TimeLineProps) {
         super(props);
@@ -50,13 +51,13 @@ export class TimeLineComponent extends React.Component<TimeLineProps, TimeLineSt
                 },
                 options: {
                     scales: {
-                        xAxis: {
+                        x: {
                             type: 'time',
                             time: {
                                 unit: this.props.unit
                             }
                         },
-                        yAxis: {
+                        y: {
                             ticks: {
                                 //beginAtZero: true,
                                 stepSize: maxY / 10 < 1 ? 1 : maxY / 10,
@@ -86,7 +87,7 @@ export class TimeLineComponent extends React.Component<TimeLineProps, TimeLineSt
             };
         }
 
-        let timePoints: { t: Date, y: number }[] = [];
+        let timePoints: { x: number, y: number }[] = [];
 
         for (let i = props.entries.length - 1; i >= 0; --i) {
             const curr = props.entries[i];
@@ -97,7 +98,7 @@ export class TimeLineComponent extends React.Component<TimeLineProps, TimeLineSt
                 break;
 
             timePoints.push({
-                t: time,
+                x: time.getTime(),
                 y: curr.y
             })
         }

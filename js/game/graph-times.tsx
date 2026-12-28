@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { IGameStatsResponse, IPlayedSpan } from '../models/graphs';
-import isAfter from 'date-fns/isAfter';
+import { isAfter } from 'date-fns/isAfter';
 
 import TimeLine from '../components/graphs/time-line';
 
@@ -9,8 +9,8 @@ interface Props {
 }
 
 interface State {
-    data: IGameStatsResponse;
-    pastYearTimeline: IPlayedSpan;
+    data: IGameStatsResponse | null;
+    pastYearTimeline: IPlayedSpan | null;
     graphDataParsed: boolean;
 }
 
@@ -56,7 +56,7 @@ export class GameGraphTimes extends React.Component<Props, State> {
 
     static getDerivedStateFromProps(props: Props, state: State): State {
         // If data has been processed, nothing to do.
-        if (!state.graphDataParsed) {
+        if (!state.graphDataParsed || !state.data) {
             return state;
         }
 
@@ -85,7 +85,7 @@ export class GameGraphTimes extends React.Component<Props, State> {
     render() {
         return (
             <>
-                <TimeLine unit="month" firstHour={new Date()} entries={this.state.pastYearTimeline} yAxisLabel="Hours Played" />
+                <TimeLine unit="month" firstHour={new Date()} entries={this.state.pastYearTimeline ?? undefined} yAxisLabel="Hours Played" />
             </>
         )
     }

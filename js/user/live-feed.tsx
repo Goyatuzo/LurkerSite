@@ -1,8 +1,7 @@
-import * as React from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import Component from '../components/live-feed'
 
-const element = document.getElementById('live-feed-entry');
+const element = document.getElementById('live-feed-entry')!;
 
-render(<Component userId={element.getAttribute('data-user-id')} />, element)
+createRoot(element).render(<Component userId={element.getAttribute('data-user-id')!} />)

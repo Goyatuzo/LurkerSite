@@ -1,17 +1,18 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
-        "moduleResolution": "node",
+        "module": "esnext",
+        "moduleResolution": "bundler",
         "noImplicitAny": false,
         "removeComments": true,
         "preserveConstEnums": true,
         "sourceMap": true,
-        "jsx": "react",
-        "target": "es2015",
-        "esModuleInterop": true
+        "jsx": "react-jsx",
+        "target": "es2022",
+        "lib": ["es2022", "dom", "dom.iterable"],
+        "types": ["jquery", "semantic-ui"]
     },
-    "exclude": [
-        "node_modules"
+    "include": [
+        "js"
     ],
     "compileOnSave": false
 }
