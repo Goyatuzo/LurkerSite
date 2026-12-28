@@ -1,6 +1,5 @@
 /// <binding AfterBuild='Run - Development' />
 
-const webpack = require('webpack');
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
@@ -33,11 +32,6 @@ module.exports = [
                 }
             ]
         },
-        plugins: [
-            new webpack.ProvidePlugin({
-                Promise: 'es6-promise'
-            })
-        ],
     },
     {
         entry: {

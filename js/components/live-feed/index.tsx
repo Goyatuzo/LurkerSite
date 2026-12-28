@@ -1,5 +1,3 @@
-import 'es6-promise';
-
 import * as React from 'react';
 import LiveFeedItem from './item';
 import { IGameFeedItem } from '../../models/feed';

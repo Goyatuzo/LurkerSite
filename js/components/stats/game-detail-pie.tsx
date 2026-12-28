@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import {IGameDetailResponse} from "../../models/graphs";
 import {HoursPlayedPie} from "../graphs/hours-played-pie";
 
@@ -10,11 +10,12 @@ export interface GameDetailPieProps {
 }
 
 export const GameDetailPie: React.FC<GameDetailPieProps> = props => {
-    const { isLoading, data } = useQuery<IGameDetailResponse>(`userGameDetail${props.detail}`, () =>
-        fetch(`/api/time/stats/${props.userId}/${props.gameName}/${props.detail}`).then(response => response.json())
-    )
+    const { data } = useQuery<IGameDetailResponse>({
+        queryKey: [`userGameDetail${props.detail}`],
+        queryFn: () => fetch(`/api/time/stats/${props.userId}/${props.gameName}/${props.detail}`).then(response => response.json())
+    })
 
-    if (isLoading) {
+    if (!data) {
         return null
     }
 

@@ -1,6 +1,4 @@
-import pytz
-
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from ...db import get_game_times
 
@@ -8,8 +6,8 @@ from ...db import get_game_times
 def get_stats_line_graph():
     game_times = get_game_times()
 
-    limit = datetime.now().astimezone(pytz.utc) - timedelta(days=2)
-    curr = datetime.now().astimezone(pytz.utc).replace(
+    limit = datetime.now().astimezone(timezone.utc) - timedelta(days=2)
+    curr = datetime.now().astimezone(timezone.utc).replace(
         minute=0, second=0, microsecond=0)
 
     time_count = []

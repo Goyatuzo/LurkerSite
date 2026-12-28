@@ -1,8 +1,7 @@
-import * as React from 'react';
-import { render } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 
 import GameGraphTimes from './graph-times';
 
-const el = document.getElementById("stats-entry");
+const el = document.getElementById("stats-entry")!;
 
-render(<GameGraphTimes gameName={el.getAttribute("data-game-name")} />, el)
+createRoot(el).render(<GameGraphTimes gameName={el.getAttribute("data-game-name")!} />)

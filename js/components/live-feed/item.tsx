@@ -1,13 +1,13 @@
 import * as React from 'react';
 import { IGameFeedItem } from '../../models/feed';
-import parseISO from 'date-fns/parseISO'
+import { parseISO } from 'date-fns/parseISO'
 
 interface Props {
     feedEntry: IGameFeedItem;
     currentTime: Date;
 }
 
-export const LiveFeedItem: React.StatelessComponent<Props> = props => {
+export const LiveFeedItem: React.FC<Props> = props => {
     const endDate = parseISO(props.feedEntry.sessionEnd);
     const diff = props.currentTime.getTime() - endDate.getTime();
 

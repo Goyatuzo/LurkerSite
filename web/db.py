@@ -8,9 +8,8 @@ from flask.cli import with_appcontext
 
 def get_db() -> MongoClient:
     if 'db' not in g:
-        url = os.environ["LURKER_SITE_DB"] + \
-            '&ssl=true&ssl_cert_reqs=CERT_NONE'
-        client = MongoClient(url)
+        client = MongoClient(os.environ["LURKER_SITE_DB"], tls=True,
+                             tlsAllowInvalidCertificates=True)
         g.db = client
 
     return g.db
